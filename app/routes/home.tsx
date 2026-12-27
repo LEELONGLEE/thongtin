@@ -8,8 +8,10 @@ export function meta({}: Route.MetaArgs) {
 	];
 }
 
-export function loader({ context }: Route.LoaderArgs) {
-	return { message: context.cloudflare.env.VALUE_FROM_CLOUDFLARE };
+export function loader() {
+	return {
+		message: process.env.VALUE_FROM_CLOUDFLARE ?? "Hello from Cloudflare",
+	};
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
