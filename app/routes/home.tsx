@@ -1,19 +1,16 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { AuthPage } from "../components/AuthPage";
 
-export function meta({}: Route.MetaArgs) {
+export function meta() {
 	return [
-		{ title: "New React Router App" },
-		{ name: "description", content: "Welcome to React Router!" },
+		{ title: "Hưng Thịnh Apple — Đăng nhập & Đăng ký" },
+		{
+			name: "description",
+			content:
+				"Cổng đăng nhập và đăng ký tài khoản hiện đại của Hưng Thịnh Apple.",
+		},
 	];
 }
 
-export function loader() {
-	return {
-		message: process.env.VALUE_FROM_CLOUDFLARE ?? "Hello from Cloudflare",
-	};
-}
-
-export default function Home({ loaderData }: Route.ComponentProps) {
-	return <Welcome message={loaderData.message} />;
+export default function Home() {
+	return <AuthPage />;
 }

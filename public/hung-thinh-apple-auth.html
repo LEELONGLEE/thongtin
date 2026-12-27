@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hưng Thịnh Apple — Đăng nhập &amp; Đăng ký</title>
+  <meta name="description" content="Cổng đăng nhập và đăng ký tài khoản hiện đại của Hưng Thịnh Apple." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      min-height: 100%;
+      margin: 0;
+      color: #0b2447;
+      background: linear-gradient(115deg, #ff7e1b 0%, #ffa657 22%, #ffdcb8 48%, #fff3e6 75%, #ffffff 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+    }
+    .glass-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.35), 0 10px 24px -8px rgba(124, 58, 237, 0.28);
+      outline: none;
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-panel { animation: panelEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-toast { animation: toastSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-modal { animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-panel, .animate-toast, .animate-modal { animation: none; }
+    }
+  </style>
+</head>
+<body class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-4 py-8 sm:px-6 lg:px-10">
+
+  <!-- Toast Container -->
+  <div id="toast-root" aria-live="polite" class="pointer-events-none fixed top-4 right-4 left-4 z-50 mx-auto max-w-md sm:left-auto sm:mx-0"></div>
+
+  <!-- Main Card -->
+  <main class="relative mx-auto w-full max-w-[430px] overflow-hidden rounded-[28px] shadow-[0_28px_72px_-16px_rgba(12,35,64,0.34),0_12px_28px_-10px_rgba(249,115,22,0.22)] md:min-h-[600px] md:max-w-[1000px]">
+
+    <!-- Colorful Gradient Ribbons Backdrop -->
+    <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="bgRoyal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#083576" />
+          <stop offset="48%" stop-color="#1b54b8" />
+          <stop offset="86%" stop-color="#56ccf2" />
+          <stop offset="100%" stop-color="#8ce4ff" />
+        </linearGradient>
+        <linearGradient id="ribOrange" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff4d2e" />
+          <stop offset="52%" stop-color="#ff8a2a" />
+          <stop offset="100%" stop-color="#ffd166" />
+        </linearGradient>
+        <linearGradient id="ribPink" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7c3aed" />
+          <stop offset="48%" stop-color="#db2777" />
+          <stop offset="100%" stop-color="#fb7185" />
+        </linearGradient>
+        <linearGradient id="ribViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a855f7" />
+          <stop offset="55%" stop-color="#6366f1" />
+          <stop offset="100%" stop-color="#38bdf8" />
+        </linearGradient>
+        <linearGradient id="ribGold" x1="0%" y1="100%" x2="90%" y2="0%">
+          <stop offset="0%" stop-color="#fb923c" />
+          <stop offset="60%" stop-color="#fde68a" />
+          <stop offset="100%" stop-color="#fff7ed" />
+        </linearGradient>
+        <linearGradient id="ribCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0ea5e9" />
+          <stop offset="100%" stop-color="#a5f3fc" />
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="620" fill="url(#bgRoyal)" />
+      <path d="M 190 650 C 420 560, 560 360, 620 -30 L 1040 -30 C 980 300, 740 580, 310 650 Z" fill="url(#ribPink)" opacity="0.92" />
+      <path d="M 140 650 C 370 570, 520 350, 575 -30 L 665 -30 C 605 370, 445 585, 225 650 Z" fill="url(#ribOrange)" />
+      <path d="M 270 650 C 510 560, 650 320, 720 -30 L 820 -30 C 755 340, 610 575, 360 650 Z" fill="url(#ribGold)" opacity="0.88" />
+      <path d="M 355 650 C 600 540, 745 310, 815 -30 L 905 -30 C 835 330, 690 565, 455 650 Z" fill="url(#ribCyan)" opacity="0.9" />
+      <path d="M 445 650 C 695 545, 835 305, 920 -30 L 1030 -30 C 960 330, 800 585, 550 650 Z" fill="url(#ribPink)" opacity="0.72" />
+      <path d="M 215 650 C 460 545, 620 430, 995 450 L 995 650 Z" fill="url(#ribViolet)" opacity="0.55" />
+      <path d="M 175 635 C 400 575, 570 430, 680 -20" fill="none" stroke="#ff3d68" stroke-width="12" opacity="0.9" />
+      <path d="M 160 645 C 390 590, 560 460, 710 -20" fill="none" stroke="#6d28d9" stroke-width="10" opacity="0.85" />
+      <path d="M 240 650 C 470 590, 660 465, 860 15" fill="none" stroke="#38bdf8" stroke-width="14" opacity="0.85" />
+      <path d="M 885 -20 C 930 140, 965 300, 1015 410 L 1015 -20 Z" fill="#ff7b93" opacity="0.7" />
+    </svg>
+
+    <!-- Reset Button -->
+    <button type="button" id="btn-reset" title="Làm mới biểu mẫu" aria-label="Làm mới biểu mẫu" class="absolute top-4 right-4 z-30 flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition hover:bg-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+      <i data-lucide="x" class="h-5 w-5"></i>
+    </button>
+
+    <!-- Mobile Curved Top Header -->
+    <header class="relative z-10 flex h-[176px] flex-col items-center justify-center px-6 pb-7 pt-5 md:hidden">
+      <svg viewBox="0 0 420 190" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <linearGradient id="mobSky" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9ee9ff" />
+            <stop offset="100%" stop-color="#65c7f7" />
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 L 420 0 L 420 132 Q 210 198 0 132 Z" fill="url(#mobSky)" />
+        <path d="M 0 0 L 290 0 C 260 85, 130 140, 0 124 Z" fill="#dcf7ff" opacity="0.45" />
+        <path d="M 0 132 Q 210 198 420 132" fill="none" stroke="#0b3b7c" stroke-width="2.5" opacity="0.35" />
+      </svg>
+      <div class="relative z-10 flex flex-col items-center gap-2 text-center">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAD3CAYAAABsKI3TAAAnQElEQVR42u2dd7hdVZmH31sTbkgjDQIBgmCQojCODINldJxRUaTaCw46KiIIQsBhHAexDIIoTUEdUZooCCpFNIIDghTpDFWIQEJNJOSm3+SWM3/8zp57cnPOPnufXdba+3zv86xHgXPPWbv99re+9RUwDMMwDMMwDMMwDMMwDKPMdLmegNG29ACvASYCy11PxjAMIw86gFcAZwAvAAuBLwBbuZ6YYRhGlkwBjgQeA0aASnUMA3cA7wM2cz1JwzCMNBkHvB34LbCeUeEbO9YAFwN7Ye4ZwzAKTiewJ3A+8vNVIo4XgW8BO6Ils2EYRqGYBZwIPEt04asdI2ipfATaKDEMw/CeCcCHgduAQVoTv9oxAPwSeCPQ7frgDMMw6tEF7AP8HFhLcuEbO/4KfBPYwfWBGoZh1LIN8DVgCekL39hl8cPAZ4Cprg/aMIz2ZhLwUeBuFMqSpfjVjg3Ab4B/QjvMhmEYudGDxOc65KPLS/jGjn7gx2in2XaLDcPInF2A7wIv4074xo7FwPHANNcnxzCMcjIV+CzwOO4Fr9Gy+H+AQ4A+1yfLMIxy0Au8C7ie8CwOX8Zq4GfA3igQ2zAMIzYdwKuA7wErcC9scccLwMloh9owDCMy04CjgSdxL2RJxjBwD3AosLnrk2oYht/0AvsiX1oaWRy+jHXAr1A2iRVZMAxjE3ZDRQv6cS9YWY2lwDeAua5PtmEYfjAZOBwVJnUtUHmMEeB+4ABk8RqGUQLiBgJ3A29BGRVF2N1Ne6wAfgC8Gtstblsser449FRHH7AlMANVWN4R2Br4EypEMBThu3ZCMX0fwYKHnwUuQWL4VMS/eS0q2roEWFkdzwCrkIW5Hm3AGJ5jAugPnUjcpqOy8FsgoZqJgpC3RyEdk6qfmY4E8Sng++ghfr7Jb0wBPoB2eHd2fcAeUQEeAU5HL5E1TT4/EzgM+Djqb7IaeK76dwMoWPzJ6v//C8pUWVf978uq/7/i+qANE8A86EKCNh6d76nICT8Z1c6bi0o89VX/3fZI5Hqr/73RruVK4HLg26hwaNgDNR54GxK+N2C+r0asQy6BsxmtZ9iIDvSC+iQKs5nZ4HMD1e8dRumDi9G1W41E8ilUPmwlskZfqn52bfXvjAwxAUxGJ/KljUfCNhNVJ9kOBRH3IUtuG2A2ErM+tOxstfnPeuBm4Ezg99V/bkQHsvTmo4ZDPsXCvQj8FInxB/BrKf4yKrJwLhKosJdLF3qpnAi8ldaKtgahOv1IGNcDTyOBHKrO51G05B5E1mY/EsohbLndMiaA4XShcuwT0YM6BfnbtkbW2fbAPCQs01AZ+MBXl3b14grwIHAOWqataPL5LVCpqqPQMs0XBoCrUFvMu9E9+Ebgc8A70MvEByrAn4HTkKXdbFk8FfgQKuH/KtJ/tgaR2A0if+Py6j8vQjv4/UhEH0dZMIPVOfcTzS/clrSrAHYgS6wbidwsRkVtBhKM2ehhnF0dmzG6LM37IX0a+BFwIVpChRGUqjoev8rIj6CsjLNRifuxgrI5cBAS7L/Bn4DlAeBa4FTg3upxhDGXUf/g1jnPdQRtxKxDAvgiul/WIivykeq/G2R0Ob4WCWRQxbutKKMAdjG6oTAZvZn7kIjtVP3/U4FdkdXWiSy76UjgOjw6L8tQYv956OZtdoPuAByDLL8pridfw7PAf1fHC00+uyXwflT1eZ7ridfwHPAd4IfITxdGBxLxo/GrOk1tLORKFBi+oXo8DyDx3IAsysWMWpArkUAOM9rPuRT48qBHpRuJ2jgkdLPRQx/44LZH/rY+tGydjiy6HiRuRXH+D6DqK6cjZ3yzJcxkJBqfQ/X6fLmuq4FrqsdxH9EfnGCD4Qj8CtUZQtfjdOB3hPtfQfflO1Ez+Deg+7AIbKiOQdSLZRkSxwHkh/xz9d8NodXJszV/syrCefEGHx6UbkYtryD8IwgFmQq8Ei0lAkttR0Ytt4no4fdluZSUYZSlcBbyk61s8vnxaLl7JApq9kXgh4Db0Q71AlrfzexGy/ijUWN1X/yDq4ArkR/zQZoL+xbAB9F1mocfz10aBJbkKnTvLkeC+BK6B14CHmJULF9kdCNnGAlmM5dCpmR9ITqRtTYN+XjGI3HbGVlpmyFB2wGJWGDJTa3+XbDL2g48hYJxL6T5MhG0hD8BOBi/dncXoorRP0HWQxpsDrwbLe//Fn8yNxYh98QP0UPejB0YDZuZ7XryOTFcM/6KRHEQrQ4WIutxoPrvn0C+yUA8V5LxDncSARyPRCzYKd0aLTf7gDnIcpvE6G7ptOpne6ufKctbMCn9yM93Dgp1aGZNTER9d+fj1+5ucBxnV4+jHh2o6MK+SDhW1fy33dGNHxbTuBXaXPgE/hQ0GEZhSacDNyCrJowuYA/g80jUJ7k+AE8YRj7HQXQOn0LW4gbkq/xfFPkwhHbBn63+//XVv2vJkqwnQl3I6upEorVl9Z+nAq+p/rteFOs2F1lq49HydCL+vJ19Zx3y850D/IHwoFvQOX8L8vO9FX+6oQ0Bf0Q9e68POY5tkHj9K3qzvwm97QOOQ0vE89GOd6OsliC28ZPIPzjD9QmosgK4DL0AHo7w+XHoOp4AvJ72WekkJVhqL0eitwRZjv3Vf16MLMsV6F58CVnnGxiNmwzl71C3r5vRm7yf0RSfYAfIRutjGLgTxYxFXbrujJbH/R7Mv3Y8gcJWwjYpJgAfQ77NoHXmQ8gvVsvRNefnXmTlTQn53m7UiP1KRlPLfBhPohCkqMI8DeVlP4w9X2k9XwNIs1ZU79E7UCjTnlEuyCTgIg8OpIzjOVSmPar/Zwtk8fnWiGg1ypTYJWTunWipdxmjMWbBqCeAnx/zmfVoSbk/4Vkzm6Msl5vQW971uakgK+NGtEEV1bKbi4Kul3ow/7KNQeSiiByONBMFq7qeeFnGCvRS+RuiuQiC8Ikb8Ksyc7C7+x7Cd2TnIKF/psH31BPA4xt8djXaUHkd4bv9WyBL6lHcn6dgLEM7xVF9tV3APwBX47bfctnGRbTga52Hli2uJ1/kMYjydaOmeHUgP+tPkZ/M9fxrR9B7dyaNmQx8CoWGDId8VxwBDMYSFB60E4030DqQJfUNtJPu+pxV0LL2YeDTdY65EZOQf/PeJufRRvPx6yb3bChvon0qBac9Hkf+sag3/WRkwTztwdxrx2rgUuQ/aSQ8nahG3i+JtgytJ4DHRfi7ERSEexzanCNkPnujHN7VHpzDSvW8/A49U1HjVucAX0LhNq7nX8TxCDIoErEf/rxNizBeRvX5oibEd6Mg3yCEwvX8a8XmTpqncs0G/hOFJUT97noCeEyMvx9ChRQORZEHjdgMOBC/mjwtRb6+qGE8wargQorZntTVeAb454jnuOkFOIpNHdk2Nh7rUNrXW4ie8rQTChpe7sH8a8cS4KuEJ/NvjuIR7yH+Mi2pANae8+vQCyQsLGgLFH7zJ/x4yQwjX+VxRF+ejUPGyB/xR8x9HatRQYrU6AVO8uTm8XE8gAoQhFkjtUxGPqHHMpxTK2MALWP3ofEyrRNtSCQJPwkLg2llrETxg836e8xAL/NH8SPkZBi4FVXBiRrXOQO9LP7iwfx9HANoRZJ63vXmwPc8uXF8GUvR9nrU5cw44F0oYNinRkQjyOHebEm5NfBlFKSc5PfqCeARKdxbzwBfR5lHjehAKWmno9xU1+e+gjJifoSWulHcJkEw+Hfwb/XgcgwB3yLDnPHZKLnd9YG6HmuRBRSn0fYuqByUb36coFfunJC5j0dVm+8mnV3JegL4WdJ5uY5Uv/9wwgO0u1Bjo0s8uiaLgS8SvsFTSy9qdXAtfgWDuxrXoFoDmbIjiqx2fbAuxjDyeX0QZThEYQp6uJ/wYP61YwPqf/EPNBfxt5HubmpaPsCwMYg2P95G+HIo8K35slEyhHyV7yV624SJKM2wWfhRmcet5Jgbvw/+ZSdkPZ5FvoWoVX57Ua6nj313n0CiPDnisRxMug9WPQGcn9GxLkfLy70Iz8rYAuUiP5LysbY6VqN40DjVb7ZFm1e+LO3zGguRXzpX9m+TE92PQhCiZnGAfEzn4J9/ZgWjITpxOAhZJlkK4AkZH/tSVIHm1YT72eYCX0Npi66vVwW9eE8ievpkJ/D3aDOrHSI3Xqzen074GP74T9Ieg6hKy35ELzQ6CVUpeciD+deOEeS/OyjGsdRyINkLYJRA6DTGImTJbxNyvEFg94/w4yU2jJbFHyK662UCqhJ+K34s7bMY/Sj6whk9yOQu0wkeQSEG84nuUA2c0dfh33L3JVSqatsE1/kAshfAo3M8J0Hl7U8Q7gYI3BhX44c1tRZ1BNyH6EUWZqCXy5MezD/NMYgiEpyXEZuIllVlCI95GfXb3ZnoBVuD3d1+D+Y/9ga5Hj3ASVsGvJt0BfBh3ApgMNaj9LR9CY/DC4K+fbGmlqKexbsTPWxmN+AC/Msxb2UMo5C8qHG3mTMDbUG7PjFJxOIm9CDEeaNsh4KgXc9/7FiIBCVqHnIzshDAsSEqn0/x++OOfhQOszfhL4vp1fPqywbg06jQRlTGI3fGHfix0dPquBi/uh4C6lFxjwcnJ+5Ygpa7rXQe2xVZja6PIRhr0Ft+V9JtOfAuyi2AtffCN1EgdVjFmXn4E0j9uRau51aoyMIyD+Yfd9xEMndOpuyDqnW4PklxxgJa79u6K37cREG7xvcQPXYsDnkI4NEenMcKo+WrjiLcB9yFqqdfgNuNwM+2eE0noqKtrs93nPEgEas6u+Tt+BNCEGU8RviOYBg+WICLUQhJyzXPIrAf2QvgkfjlRx5EL5VDCH+pjEPFaxfgpohpKxYgKJ71EQ/Oc5z7/E0tHmtDsmhgtAD4L1rvBZs300jWmaviaN5rkC/kALQcW5rhb+XRwc9pf9g6dKN4ugur483U9w+vR7v/7wM+g7qX5XksrW5wTcafhlLNWI0qjN+c9hdn1cHtfBQI3KzTmQ/0EZ4834y823uOoJiwT6Dqy/fhn3i0gq9tUiegtLQrUaP3RnUeV6A+KfsBX0EWSx60+gxPx5/OgmGsR4HpF2bx5VkJ4ACqynFxRt+fJn0ov7kIBE2VDkLNhgZy+t08rFxfBTAgSJW7FsXVzWrwuWdQbOz+KJC6P+N5tfrym0f0roQuuQAZU03bWbZClj18V6KI+xsy/I20mOJ6Ak1YgwTvIPRwvZDz77ta5vtGUErrG8CvUN+OerFoIyg86gi0NF6ALJksaFUAZ+H/S+dqFOy8NqsfyLqJ+XMoxOTBjH8nKa+h9QKKWYrDCHAX8C+owu1dGf+ei2PM8zfSogvFDP4QvZj+kfophutRMPr7UUXqO8nIkolJNwr295nbUGTAi1n+SNYCCHoTHoeSun1lKzKoIJuQ55Ev6UDgCtxuKvluKbhiHAqe/zlqbbAHjf2Dl6Bl8b8DT6U4h1auzThkyfpK0Fz+adcTSZMPoLxU19vpjUJhwgqCNiKLOMB1qAzS68jnBRWFPMJg0qgI7XoEBU3DSqZ1oPvmPNIJofp8C9dzG/zqn1w7Xqjeb6WjE10sHxs+rwZe38IxpSmAwyhFKU6x1bzIIxD6cIqdnhWMIUYLLYSFV/WgpfOVJCs2e2wL1/Pv8bOK00pU2DW3FUeeFsYISmAO+or4RC9uY6JeQLu7ByLrb43rE5IxHWx6kw+7nlRKdCGf8rnoWr6D+j0qgorVhyIf760tnoNKC38zk2wyhpIwhBrfX9LiMbVE3kusdSim5xc5/24zelD9t7xZgx6SA9B5ydThm4A8bsjcbvqc6EUZIpejakmvo37Q8hrk4z0YrZAeJp6B0Ipo7oZfPu8KivM7DbVqyA0XPqaXgC+gN55P5GkBDlWP/6Nod/Au/LOK86asGy0TkZV3NQqf2Zn6z91S1OXtnagC9KKI39/Ki2M71ydlDFeh4gyrXE8kT3bHr1JSC4jve2vFB/gccCLFSUMCPZTmA0xnPIVCw8JytztQ6f7v03yjJG4u8AT86ux4C37vSGfKm9EN4foiVFCNt6jtCAPiCOBatNQJ293twaMijzVkIYBjaxWmWQzhzyhv1IfipfXGEHA7CqRutlHyFmQ9Nmp7GXcXeEv8qdj0EOq109Z8CD/6LjxD/JS4KAI4hJa4HyQ89WhH5AQ+xvUFqUPaAph1SfxLUWznMejF5mt4zQBKrXsr4b1aJqKK1HewqagfF/Na7oY23Vwf+yJUOart6UJBj67DY9ajQNU4NBPAF1Awc1hc2ASU5fFw9W9Odn1B6lC0gqhXMbrzuiPyvT2f4venPZajuMBm2Rkzq+eptiJ1XAE8GG00uDzeVaihmlFlc1RJw/WN+PGY825UD3A9yhUNK7HeiXq+Xs7GDXdOcn0x6lA0AbyWjUNPuqvn+mL87omxEPgPwoPyO4CdgFPQC3Z+zGt5pONj3IDucZ92ob1gFupl6vLinBVzzmMFcAQt75p1G9sOFTV4ts4cvuz6QtShaAJ4HfXj3MYjK/9m3FtBjcYIqin4acJ7unSh0K3dYl7L7zk+vvPx08/tBduh4FBXF+ca4hWYrF0C9wNnA68I+fwEZGUGsV715vBl1xehDmkLYD0fYJYW4Fimo1Lyi1P8zSwspZvQkjWtoOUe9HJwdUy/pFjRD054LcrNdXGBbiFedejAofxb5NBt5MjuQkuwn9F4Ny8YX3F9AeqQhwAek+L3X0O4AAackuJvZjVWo/tmb5L3wJ0J3OvoOO7Aw7qbviTb13IPsgbyrnkHst62ivH5JagM+vtRbFW9KPY5aGPjmurnojyY7YiLQOhlrg86AhPQfXMV8C2SdfzbEjcd1RaiZ3qhg98OxUcBBFlULiLDJxDPAvwr2uxY0eC7PopiuP6d6DGG7ZARUi8XOM17sRLxc0XKP56JOtX9Gj0brQjZtuRfaGMpKthwe86/GwlfBbACXIR6MOSZG9iHej4koRO17jsf+AGNa8Q1woeCme3CeqKLpQ90ID/5SWhFcRjxytrPI98VyABwKhJtL0nqU8iSQdSkehbaEctjidQNzE3w99uhTY7DaK2+ILSHANazANMk8Ds1o0gWYC2dKFXuPLRiiNowqNX2r60whHp5nIvHqxqfBRBUKeNk5Jc7IKff3AGdlzhCtBnq/XAs2hhJYln7+FCmbSXVE6g0jzsIcWlGL8UuwjCO6BZgHyrTlReXoMZoeTXuagnfBRBUImo+sgT3zuH3dkU3y8oIn+1AgjcfCaBtcESjngAGu8xpCFLwXc3ojfAZ34l6viaQXwjK9Sige0XSL8oaX32AY1mIRObpHH5rKpsG6TZiK9T68FBM/JKSpgUYVJVpRhEMgGZEfYZno/jHrLkPhTQ95+qExKEoAgiqn3cs2lXKktlE9wOOJ/23apGXZL4Q1cc46HqiOTKb6C/2VnkKhbs84vpgo1IkAQSFnHwZBYdmRS+Nm16PJaqzPQ4mgMmJel9n1avXR2aSrcXbj5a9f3B9oHEomgBWUC/W08ju7d2JmsbEmVOa+CiAPs4pjM6Icw5KS7UDu5HddVyLMpguc32QcSmaAIJu2jNRnGBWN+90op2bYdIPW/FRbPIQiTSPO6plnva5HkKFFpak/L1hRLlPOwkvyZaEYRSOcx5+RjCEUkQBBGWIfAn4TUbfvxuWtF1kosadxSl8EYUKejkfiJql+xICMhnYPqPvvpwChLs0oqgCCMoVPhYlWafNNPzrzWtEJ6i004yoS+WoBN93BwqGPxzltrsObp9ENkHQv0UNzpY7Pr6WKbIAgnobZJFkPRkVnYxCO/gA8yDNezHrTJMov7sGZWjshyqeP+5gPgFbES9lLgr/i6pRP+PwuBJTdAEEvW1PIN3wmAn41zqw7HSRnmhF/Z4sXl5jn6kX0bL4AOC7qC1smkTZDNwZmJLiby5Cq6/ChLs0ogwCCCoV9J+kWz0mTlksIzlp++Oiktcu8GMoQPgg1B0wjSIfFaJtPGxFei+XFcj//vv0T1H+lEUAR1D1la+TXmzXa2keN2VxgOmR5nl0eQ7DfnsI+CPwKeD+nObThXpwp8EAauVwaU5zz5yyCCDo5jobNZNOo/rERJoLYBZhMEZxiSq8a6sjDZo9wz2ks5oZQf1EzqWA4S6NKJMAgsrNfw0tiZOyHc1jp0wA0yNNqy3qC9DVZklaRJn/dKJnNoXxK7TCWuf6oNOkbAIIqtI8Hy01kjCD8K5cUPwHyCdc+ABd+R3TokLzF/AslAechBuQ/zLtDRznlFEAAZ4E/g0lZ7dKD9HK2LdLKlXWpFlNJ+pLqegCOELzzZQZqG5gqzyKDIpCh7s0ogzlgBpxK4oR/D6tLQHGodL214R8ppNyn8M8eRxZ7UFNwA42fbmMFbYKG9cQ7ECi9gDR/FRFF8Aou8C70vrL5Tn0DD3g+kCzouwP79Wovt+ZhDcqb0Sz+mn14r6S0q5L6iuQ7zaN4x8kmh/Q21LtKbJ9i3/Xj+JrF7g+gCwpuwBWgJ+gzYyT0LI2DrujCPpG5bc6Ka8bIW+GyX93segbWJ2EV7WegIKg47IB9eO53PUBZk3ZBRBkDZyBciHjNleahZYPjQQwCwvQyA9X4RxDqJL4jWxqhTZ6qQb5zcGSP8g7Dlue9hG/CkwQ7nIGxX9BNKUdBBAUc3USErSDYvzdFkg4G+1+ZREGY5sq+eHKBzgMXJzD78ymeSTDWK5Etf1KFe7SiHayXpaiyhV3xvib6YTnBI+QvhXRDn4pXyj7/b8D8fqA3AacCCxzPfG8KPsNMJYngKOq/xuFLsLrAlZIX7BMAI202JboVu6jwOeAv7iedJ60mwCCLMAvAi9H/PxeTf57Fj1zjXwo+7mOmgP8PKruco/rCedNOwogyM/xVaL5OSaTb2hKu/hlfaA0Oa116CHa8ncVajRW6nCXRrSrAAY7XefQfBNjG9KtpdaMMjTrLgppN0XyyaKchnyAYQyg/N4LPJt7brSrAIIu/ik072Q1l8b9VEdI32eXJG3JcI8vQjKN8FTOEdTI6Bzaqz/yRrSzAEK0aPc+1FO1HlnUA/RRAMuanVLm+38nVNKtEVegyklpleUqJGW+AaLyPOptcF+D/z4ZeHWD/5aFMPRk9L1JsPskOr5cux1onAP8e/Tij7oRWFrsxhYPo6TvRtVjwpYSad/w45EfsBuFMASjc8zoiDCI+LlGI7g/+jI4Th8oczXvbRv8+/vQvb7I9QR9wHYcR/kDihH8bzatoLsnEqWxpYeyqAf4TpS/vIFR38xQddT6G2sf3to2kJUxn6md49g0qto4xtqqKsGxdaGd0r2wl2WRGE/9EJigmdGDrifoCyaAG3Mdaq70bTb2n8xA56qeAKYtDLOBQ1yfiDYh7ZeXLxsgm7Fp9aOlSPxucj05n7C3+sZUUEjAaWwsdlOpvxNsFaGLTdqN0X1hGzZuhL4OOBmVtTdqMAHclCFUCeOSmn83pzrGYgJYbLK4dj5YgTMYjV0Nwl3Ox9IsN8EEsD5r0Bvzpuo/d6NlxVisHJbhI/MYDaj/FfAN0msXWyrs4W3MYuAI4C4Um7dHnc+YBVhsynrtXlU9tltQP4+/up6Qr5gAhvMo6oa1CHhFnf9ubTGLTRkFcBxy1/wZVXdJ0his9JgANuc2VEdwEiqPX0sW9QANIwmTUCn844H7XU/GdywMJhpXAkvY9IWRRSqckR9ZXDvXVmUFhXFd73gehcAEMBpD1I+fMguw2JRxV3QZ8LuSHlvq2BLYaGdqM2jKQhZVykuLCWAybBe42GQhFGUT1FJjApgMiwMsNmlfO/MJFwx7eJNhjdGLTTflzQc2ImAPbzLMAjSMAmMPb3LMB1hcsvAB2v1QIEwAk2GbIEYtdj8UDBPAZHQSvfG0YRieYQKYDHvjF5ssNkAsBq9AmAAmw274YmNhMG2OpcIlI4u+wIOogq8vVFCPCR/bdSYlbfeFrQgKhglgMrIoh3UJcBb+PEjDwP7AVz2aU1qkbQFaWFTBMAFMTtpLnseAB1wf1BjmIEvXNnyMUmFvq2Rk4e+xl1J+lLEclhEDE8BkZLEJYlZWfmSxgWWbYgXCBNA/zIIwjJwwAUxGFmJlAmgYOWECmJy0BcsEMD/MB9jmmAAmxwJfi8tgBt9pAlggTACTkUXkvwlqfgyT7vk28SsYJoDJsFS4YmOpcG2OCWBy7K1fXHqxitBtjQmgf9gDlB9p5zebBVgwTACTkUVfYFtS50fa97/1iS4YJoDJyMIHmHZxBaMxaV87K4ZQMOxiJSOLcli2hMqPtF82JoAFwy5WMrKwAO2a5EcWFqBtihUIe9j8w65JfmThrzMBLBD2sPmHXZP8SNvdYOJXMOxhS0YWSx7bBc4Pq73Y5pgAJscEsLiYxdbmmAAmwyxAwygwJoDJyCLswQTQMHLCBDAZWViAFgdoGDlhAmi0M/ayaXNMAJNhga/FJouCqEaBMAFMjpXELy5DmBXY1pgA+ocJYH5Y5ZY2xwTQP+ya5Ied6zbHboBkWDGEYmPnus2xGyAZWRTAtCVwfpj/r80xAUyGdYUrNllcO7t+BcIE0D/MMZ8fdq7bHBNA/2iHVDhf4ifT7gtsFAwTwGRYX+DW8UF47P5vc+wG8A8fLKOs8UH8IJu+wEaBMAE02plxmAC2NSaAyfDFl2W0RpfrCRhuMQFMRhb1AH1ZHhpG6TEBTIb1gS02WbxsbEVQIOzhTUYn6Z9De4CKjVnwBcIEMBk9yJGeJtapzDBywgQwGauAh4ANKX6nOeaLi6XCFQwTwGSsAY4GPgb8GgmiYRgFwQQwOcuAnwHvA94L/BRY7npSRiSysNbMAiwQJoDpsRZYABwGvBs4D3iuhe+xByg/siiGYJtYBcIEMH3WA7cCRwH7AqcBj2OVR3wki57OQ64PyoiOCWB2DAMPAicCbwOOBG4E1rmemPH/mAC2OSaA2TMCLAK+BxwMfBS4BljZ4PO2BM4Pu//bHLsB8qUfuBL4AHAIcBHwkutJtTF2/7c5FnTrhrXADcDNwB7AR4D9gLmYrzBP0t6wWI2urVEQTADdsgG4E7gbOAs4AFjoelJGbNYCfwDORhtgRkEwAfSDEeAvwBlYGEWeJF0CjwD3A98ErkUWoFEgTAD9wlKp8qVVAawAi4EfA+cDz7o+EKM1TACNdqYVa3spcBnwfeAR7IVVaEwAjXYmjgCuQOFL5wJ30TjerwuYgtIhrWGW55gAGu1MFOttA3AT8O3q/64P+ewM4IOoSMaPXR+c0RwTQMOozzBwH8rp/gWK4WzEFsBBwL+iXf0vYdZfITABLA5z0EP5vOuJlIh6FuAw8DDa3LgMWBLy9+OBtwPHAXsBlwIn0zjLx/AME8DiMA44Angald9a6npCJaDWB1hB5/bH1RG2s9sJvBo4Fll+mwM/Ab4AvOz6oAyjrLwSxZvdjtLpJuf0u+9ETv9KSuMhtGx0zRer81mCfHw7Ex4a0wHsCHwVeKb6tyPAVcDWrg/GMNqB2Whptg5lH/wL2YtJWQXwM2jZujfNV0NzUGWfx5HoBcdydfW/GYaRE7NRUYURtEu5AInUZhn9XlkFcCrQ1+QzfcCHUcZHrfBVgFtQ/rZhGDkzC/gBEsAKcrxfiZzy41P+rbIKYBi9wJuBK1Cu79hjuB3YxfUkDaOdmQScyqgIVlDA7qXo4U2rZWc7CWAX8Dq0C7yswfxvA17leqKGYcBE4BxgkI0f0uVICP+R5ELYLgK4PfB14IWQud+OiZ9heMVktIs5wKYP7HIUNvNPtO4jLLsATkMhRg+hOMBG874H2N31ZA3D2JQJwFeoL4LB0vjnqD9JXIuwrAI4ATgQFacda0HXE7+/dT1hwzAasxnhIlhBKV0/Ad4A9ET83rIJYBfwRpTitibCfB8A9nQ4X8MwIjIO5aLW27msHS8hR//f0TwGbhvgO6jP8QjFFcAO5L87CwU/R5nrk2hDyTCMgtALnEBzEawAL6JS7nsiy6gRXSj963SUMpZECF0I4CxgPmo5EHWez6ElsmEYBaMXPfCriPawPwucCbyGcCHsRPFvZ9C6RZinAE5CTaf+RLxl/FLgfViLAsMoLD3IEowqghWU43o6sCvhebGBRXgq6nscRwjzEMA+YH/gOpQ2GEegXwYOxcTPMApPD3A80ZbDtWMRcAoqwBAmBJ3Ir3YaowUCXApgN/B64HLUpCiudboc1fWznsGGURKC5XBcQRhBPrMv0jzhvwvFyJ0CPEW4RZiVAG6HOrQtjXmctaFCn8TEzzBKRw+qX9eKVTSMigHMR4UYwugA5qFwnCepL4RpC+B04DBUwbnVzZmVwJFYjUzDKC29wGfRMq8VkRhCInM0zYWwE9XXO4VNhTAtAewDDkFVWWrzoeOONaiYadS4SMMwCko3SvtqVQQDIbwb+cpmNPm9QAj/C+00pyGAQcGCS2jNoq0dA6iMfdoVdAzD8JQu4CiUFZJEPDag4gAfp7mgdQJ7oFCbq1HryLh0oE2Z01FvlCRzr6D0tzNRSXvDMNqIblQROYklGIz1wM3Ah2hepr8bBSV3EY9tgf8AniCdbJQh4LsR5msYRknpBg4nHREMlpO/A95LesIyAQnr/YRXaok7LkAVoQ3DaGMCS/Bl0hOXdcD/oCbhrQrhOFTC6xck9/ONHVcCM12feMMw/KAb+ASNKyAnEcLrkUU4JeJcOlFe8gWkZ5nWjqtRcQfDMIz/pwvt6r5E+qKzDvg98H7CLcI5wEnA4gzmUEF1/6yJkWEYdelEITIryEaA1gE3olae02t+dwbwKdL389WOG1E4jmEYRkN6kE8wKxEMdo1vQ0HZH0OBzOsz/L1bsD4ehmFEpBsVUIhTRaaVMUy6labrjXtRiS/DMIzIxK0n6ON4DNjH9Yk0DKOYJCmg4HosxErZG4aRkF7UYySs0ZJv42ngra5PnGEY5WA8zbvN+TKeBvZ1fcIMwygX41HVFJ9FcBHwDtcnyjCMcrIZqu+XpPZeVuN51APEMAwjMzYHvo1fIvgiyju2JkaGYWTORCSCg7gXv6XAhzHxMwwjRyYB5+DWElyGirHGrS1oGIaRmCnAd3BjCfajqtYmfoZhOGMKcC7Zp7TVjuXAp7EOboZheMBU4Hyyq+RSO9ahPGUTP8MwvGEGcBHZiuB64OtYBzfDMDxkOtlZghuAU1EvYMMwDC+ZCVxOOp3basXvNEz8DMMoALNRM6O02leeg2IPDcMwCsE2qPtaEhEcQmE2k10fjGEYRlzmANfRmviNABdivXsNwygwc4HfEF8ArwC2cj15wzCMpGyP+vFGFb9rkPVoGIZRCrZDfXmbid8N1c8ahmGUip0IF8FbgXmuJ2kYhpEVOwC/ZVPxuwXYxfXkDMMwsmZ7Nt4YuQV4petJGYZh5MVcYAFwG2b5GYbRhswGtnU9CcMwDMMwDMMwDMMwDMMwDKOc/B+cGs7kyuxaNAAAAABJRU5ErkJggg==" alt="Logo Hưng Thịnh Apple" class="h-14 w-auto object-contain" />
+        <span class="text-lg font-extrabold tracking-tight text-[#082447]">Hưng Thịnh Apple</span>
+      </div>
+    </header>
+
+    <!-- Desktop Left Curved Sky-Blue Panel -->
+    <div class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[46%] md:block">
+      <svg viewBox="0 0 460 620" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9be7ff" />
+            <stop offset="52%" stop-color="#77d6fb" />
+            <stop offset="100%" stop-color="#6ec2f7" />
+          </linearGradient>
+          <linearGradient id="skyInner" x1="0%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#d2f4ff" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#89dcfb" stop-opacity="0.45" />
+          </linearGradient>
+        </defs>
+        <path d="M 0 0 L 348 0 C 430 175, 430 445, 342 620 L 0 620 Z" fill="url(#skyBase)" />
+        <path d="M 0 0 L 210 0 C 315 180, 325 430, 200 620 L 0 620 Z" fill="url(#skyInner)" />
+        <path d="M 0 110 C 175 185, 225 415, 78 620 L 312 620 C 392 435, 392 185, 300 0 L 185 0 C 110 35, 45 72, 0 110 Z" fill="#b8eeff" opacity="0.32" />
+        <path d="M 348 0 C 430 175, 430 445, 342 620" fill="none" stroke="#0c3f84" stroke-width="2.5" opacity="0.55" />
+      </svg>
+    </div>
+
+    <!-- Center Floating Purple Toggle Button -->
+    <button type="button" id="btn-toggle-mode" aria-label="Chuyển sang giao diện đăng ký" title="Chuyển giữa Đăng nhập và Đăng ký"
+      class="group absolute left-1/2 top-[129px] z-30 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-br from-[#a855f7] via-[#7e22ce] to-[#ec4899] text-white shadow-[0_12px_28px_rgba(126,34,206,0.5)] transition-all duration-200 hover:scale-105 hover:shadow-[0_16px_34px_rgba(168,85,247,0.62)] active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-purple-300 md:left-[40.9%] md:top-1/2 md:h-14 md:w-14 md:-translate-y-1/2">
+      <i data-lucide="chevron-down" id="icon-mob-arrow" class="h-6 w-6 transition-transform duration-300 md:hidden"></i>
+      <i data-lucide="chevron-right" id="icon-desk-arrow" class="hidden h-7 w-7 transition-transform duration-300 md:block"></i>
+    </button>
+
+    <!-- Two-column layout -->
+    <div class="relative z-20 grid min-h-[460px] grid-cols-1 md:min-h-[600px] md:grid-cols-12">
+
+      <!-- Desktop Left Content -->
+      <section class="hidden flex-col justify-between p-10 pr-16 md:col-span-5 md:flex">
+        <div class="flex items-center gap-3">
+          <img src="data:image/png;base64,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" alt="Logo Hưng Thịnh Apple" class="h-12 w-auto shrink-0 object-contain" />
+          <div class="leading-tight">
+            <p class="text-[17px] font-extrabold tracking-tight text-[#082447]">Hưng Thịnh</p>
+            <p class="text-[13px] font-bold tracking-[0.14em] text-[#0c3f84] uppercase">Apple</p>
+          </div>
+        </div>
+
+        <div id="left-copy" class="animate-panel my-auto pr-4">
+          <h1 id="hero-title" class="text-[clamp(2rem,3.4vw,2.65rem)] font-extrabold leading-[1.12] tracking-tight text-[#082447]">
+            Chào mừng<br />trở lại...
+          </h1>
+          <p id="hero-switch-text" class="mt-5 text-sm font-medium text-[#0c3264]">
+            Chưa có tài khoản?
+            <button type="button" id="btn-left-switch" class="font-bold text-[#072147] underline decoration-[#072147]/40 underline-offset-4 transition hover:text-[#6d28d9] hover:decoration-[#6d28d9]">
+              Đăng ký ngay
+            </button>
+          </p>
+        </div>
+
+        <p class="text-xs font-medium text-[#0c3264]/80">© 2026 Hưng Thịnh Apple</p>
+      </section>
+
+      <!-- Right Glassmorphism Form Column -->
+      <section class="flex items-center justify-center px-5 pb-7 pt-8 md:col-span-7 md:px-10 md:py-10 md:pl-10">
+        <div class="w-full max-w-[440px] rounded-[24px] border border-white/55 bg-white/35 px-6 py-7 shadow-[0_22px_50px_rgba(12,35,64,0.18)] backdrop-blur-xl sm:px-8 sm:py-8">
+
+          <!-- LOGIN FORM -->
+          <form id="form-login" novalidate class="animate-panel flex flex-col gap-4">
+            <h2 class="mb-1 text-center text-[22px] font-bold tracking-tight text-[#08203e] sm:text-[24px]">
+              Đăng nhập để tiếp tục
+            </h2>
+
+            <div class="relative">
+              <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="user" class="h-4 w-4"></i>
+              </span>
+              <input id="login-user" type="text" autocomplete="username" placeholder="Tên đăng nhập hoặc Email"
+                class="glass-input h-12 w-full rounded-full pl-11 pr-5 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+            </div>
+
+            <div class="relative">
+              <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="lock" class="h-4 w-4"></i>
+              </span>
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Mật khẩu"
+                class="glass-input h-12 w-full rounded-full pl-11 pr-12 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+              <button type="button" data-toggle-pass="login-password" aria-label="Hiện/ẩn mật khẩu"
+                class="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+                <i data-lucide="eye-off" class="h-4 w-4"></i>
+              </button>
+            </div>
+
+            <div class="mt-0.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[13px]">
+              <label class="flex cursor-pointer items-center gap-2 font-semibold text-[#08203e] select-none">
+                <input id="remember-me" type="checkbox" class="peer sr-only" />
+                <span class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-amber-400 bg-white/40 transition peer-checked:bg-amber-400">
+                  <svg class="hidden h-3 w-3 text-[#08203e] peer-checked:block" id="remember-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Ghi nhớ đăng nhập</span>
+              </label>
+
+              <button type="button" id="btn-forgot" class="font-semibold text-[#08203e] underline-offset-4 transition hover:text-purple-900 hover:underline">
+                Quên mật khẩu?
+              </button>
+            </div>
+
+            <div class="mt-2 flex justify-end">
+              <button type="submit"
+                class="h-11 min-w-[164px] cursor-pointer rounded-full bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#ec4899] px-8 text-sm font-bold tracking-wide text-white uppercase shadow-[0_10px_24px_-4px_rgba(147,51,234,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-4px_rgba(236,72,153,0.6)] active:translate-y-0 active:scale-[0.98]">
+                Đăng nhập
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5 pt-2 sm:justify-between">
+              <span class="text-[12.5px] font-semibold text-[#08203e] whitespace-nowrap">Hoặc đăng nhập bằng</span>
+              <div class="flex items-center gap-2.5">
+                <button type="button" data-social="Google"
+                  class="flex h-10 cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#f97316] to-[#ef4444] px-5 text-xs font-bold text-white shadow-[0_8px_18px_-4px_rgba(239,68,68,0.5)] transition hover:-translate-y-0.5 hover:brightness-105 whitespace-nowrap">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+                    <path d="M21.35 11.1h-9.18v2.92h5.27c-.23 1.44-1.69 4.22-5.27 4.22-3.17 0-5.76-2.62-5.76-5.85s2.59-5.85 5.76-5.85c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.78 4.02 14.68 3 12.17 3 7.1 3 3 7.12 3 12.2s4.1 9.2 9.17 9.2c5.3 0 8.81-3.73 8.81-8.98 0-.6-.06-1.06-.15-1.32Z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" data-social="Apple"
+                  class="flex h-10 cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#021b3d] to-[#0f172a] px-5 text-xs font-bold text-white shadow-[0_8px_18px_-4px_rgba(2,27,61,0.55)] transition hover:-translate-y-0.5 hover:brightness-115 whitespace-nowrap">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+                    <path d="M16.36 12.7c.02 2.26 1.98 3.01 2 3.02-.02.06-.31 1.08-1.04 2.13-.63.92-1.28 1.83-2.31 1.85-1.01.02-1.34-.6-2.49-.6-1.15 0-1.51.58-2.47.62-1 .04-1.76-1-2.39-1.91-1.3-1.88-2.3-5.31-.96-7.63.66-1.15 1.85-1.88 3.14-1.9.98-.02 1.91.66 2.51.66.6 0 1.72-.82 2.9-.7.49.02 1.88.2 2.77 1.51-.07.04-1.65.96-1.66 2.95ZM14.5 6.84c.53-.64.89-1.53.79-2.42-.76.03-1.69.51-2.23 1.15-.49.57-.92 1.48-.81 2.35.85.07 1.72-.43 2.25-1.08Z"/>
+                  </svg>
+                  <span>Apple</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="mt-2 text-center text-[13px] font-medium text-[#08203e] md:hidden">
+              Chưa có tài khoản?
+              <button type="button" data-switch="signup" class="font-bold underline underline-offset-4 hover:text-purple-900">Đăng ký ngay</button>
+            </p>
+          </form>
+
+          <!-- SIGN UP FORM -->
+          <form id="form-signup" novalidate class="hidden flex-col gap-3.5">
+            <div class="mb-0.5 text-center">
+              <h2 class="text-[21px] font-bold tracking-tight text-[#08203e] sm:text-[23px]">Tạo tài khoản mới</h2>
+              <p class="mt-0.5 text-[12.5px] font-medium text-[#0b2a52]">Hoàn toàn miễn phí và chỉ mất một phút.</p>
+            </div>
+
+            <div class="relative">
+              <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="user" class="h-4 w-4"></i>
+              </span>
+              <input id="signup-user" type="text" autocomplete="username" placeholder="Tên đăng nhập"
+                class="glass-input h-11 w-full rounded-full pl-11 pr-5 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+            </div>
+
+            <div class="relative">
+              <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+              </span>
+              <input id="signup-email" type="email" autocomplete="email" placeholder="Email"
+                class="glass-input h-11 w-full rounded-full pl-11 pr-5 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+            </div>
+
+            <div class="relative">
+              <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="lock" class="h-4 w-4"></i>
+              </span>
+              <input id="signup-password" type="password" autocomplete="new-password" placeholder="Mật khẩu (tối thiểu 6 ký tự)"
+                class="glass-input h-11 w-full rounded-full pl-11 pr-12 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+              <button type="button" data-toggle-pass="signup-password" aria-label="Hiện/ẩn mật khẩu"
+                class="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+                <i data-lucide="eye-off" class="h-4 w-4"></i>
+              </button>
+            </div>
+
+            <div class="relative">
+              <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="shield-check" class="h-4 w-4"></i>
+              </span>
+              <input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Xác nhận mật khẩu"
+                class="glass-input h-11 w-full rounded-full pl-11 pr-12 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+              <button type="button" data-toggle-pass="signup-confirm" aria-label="Hiện/ẩn mật khẩu xác nhận"
+                class="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+                <i data-lucide="eye-off" class="h-4 w-4"></i>
+              </button>
+            </div>
+
+            <label class="mt-0.5 flex cursor-pointer items-start gap-2.5 px-1 text-[12.5px] font-semibold leading-snug text-[#08203e] select-none">
+              <input id="agree-terms" type="checkbox" class="peer sr-only" />
+              <span class="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-amber-400 bg-white/40 transition peer-checked:bg-amber-400">
+                <svg class="hidden h-3 w-3 text-[#08203e]" id="terms-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật</span>
+            </label>
+
+            <div class="mt-1.5 flex justify-end">
+              <button type="submit"
+                class="h-11 min-w-[164px] cursor-pointer rounded-full bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#ec4899] px-8 text-sm font-bold tracking-wide text-white uppercase shadow-[0_10px_24px_-4px_rgba(147,51,234,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-4px_rgba(236,72,153,0.6)] active:translate-y-0 active:scale-[0.98]">
+                Đăng ký
+              </button>
+            </div>
+
+            <p class="mt-1 text-center text-[13px] font-medium text-[#08203e] md:hidden">
+              Đã có tài khoản?
+              <button type="button" data-switch="login" class="font-bold underline underline-offset-4 hover:text-purple-900">Đăng nhập</button>
+            </p>
+          </form>
+
+        </div>
+      </section>
+    </div>
+
+    <div class="relative z-20 pb-4 text-center text-xs font-medium text-white/90 md:hidden">© 2026 Hưng Thịnh Apple</div>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="animate-modal w-full max-w-sm rounded-[24px] border border-white/60 bg-white/95 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Khôi phục mật khẩu</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">Nhập email đã đăng ký với Hưng Thịnh Apple để nhận liên kết đặt lại mật khẩu.</p>
+        </div>
+        <button type="button" id="btn-close-modal" aria-label="Đóng hộp thoại" class="rounded-full p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="form-forgot" class="mt-4 flex flex-col gap-3">
+        <input id="forgot-email" type="email" placeholder="you@example.com"
+          class="h-11 w-full rounded-full border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-purple-500 focus:bg-white focus:ring-2 focus:ring-purple-200" />
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="btn-cancel-modal" class="rounded-full px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100">Hủy</button>
+          <button type="submit" class="rounded-full bg-gradient-to-r from-[#7c3aed] to-[#ec4899] px-5 py-2 text-xs font-bold text-white shadow-md transition hover:brightness-105">Gửi liên kết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let mode = "login";
+      const STORAGE_KEY = "ht_apple_remember_user";
+
+      const formLogin = document.getElementById("form-login");
+      const formSignup = document.getElementById("form-signup");
+      const heroTitle = document.getElementById("hero-title");
+      const heroSwitchText = document.getElementById("hero-switch-text");
+      const leftCopy = document.getElementById("left-copy");
+      const btnToggle = document.getElementById("btn-toggle-mode");
+      const iconMob = document.getElementById("icon-mob-arrow");
+      const iconDesk = document.getElementById("icon-desk-arrow");
+      const toastRoot = document.getElementById("toast-root");
+      const rememberCheck = document.getElementById("remember-me");
+      const rememberSvg = document.getElementById("remember-check-svg");
+      const termsCheck = document.getElementById("agree-terms");
+      const termsSvg = document.getElementById("terms-check-svg");
+      const forgotModal = document.getElementById("forgot-modal");
+
+      function showToast(message, type) {
+        const colors = type === "success"
+          ? "border-emerald-200 bg-emerald-50/95 text-emerald-900"
+          : type === "error"
+          ? "border-rose-200 bg-rose-50/95 text-rose-900"
+          : "border-sky-200 bg-sky-50/95 text-sky-900";
+        const badge = type === "success" ? "bg-emerald-500" : type === "error" ? "bg-rose-500" : "bg-sky-500";
+        const symbol = type === "success" ? "✓" : type === "error" ? "!" : "i";
+        toastRoot.innerHTML = `
+          <div role="status" class="pointer-events-auto animate-toast flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-xl ${colors}">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${badge}">${symbol}</span>
+            <span class="flex-1 leading-snug">${message}</span>
+            <button type="button" id="toast-close" class="rounded-full p-1 opacity-60 hover:opacity-100" aria-label="Đóng">✕</button>
+          </div>
+        `;
+        document.getElementById("toast-close").onclick = () => { toastRoot.innerHTML = ""; };
+        clearTimeout(window.__htToastTimer);
+        window.__htToastTimer = setTimeout(() => { toastRoot.innerHTML = ""; }, 3600);
+      }
+
+      function syncCheckbox(input, svg) {
+        svg.classList.toggle("hidden", !input.checked);
+      }
+
+      rememberCheck.addEventListener("change", () => syncCheckbox(rememberCheck, rememberSvg));
+      termsCheck.addEventListener("change", () => syncCheckbox(termsCheck, termsSvg));
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          document.getElementById("login-user").value = saved;
+          rememberCheck.checked = true;
+          syncCheckbox(rememberCheck, rememberSvg);
+        }
+      } catch (err) {}
+
+      function replayAnim(el) {
+        el.classList.remove("animate-panel");
+        void el.offsetWidth;
+        el.classList.add("animate-panel");
+      }
+
+      function setMode(next) {
+        mode = next;
+        const isSignup = mode === "signup";
+        formLogin.classList.toggle("hidden", isSignup);
+        formLogin.classList.toggle("flex", !isSignup);
+        formSignup.classList.toggle("hidden", !isSignup);
+        formSignup.classList.toggle("flex", isSignup);
+        replayAnim(isSignup ? formSignup : formLogin);
+        replayAnim(leftCopy);
+
+        heroTitle.innerHTML = isSignup ? "Tạo tài khoản<br />mới..." : "Chào mừng<br />trở lại...";
+        heroSwitchText.innerHTML = isSignup
+          ? `Đã có tài khoản? <button type="button" id="btn-left-switch" class="font-bold text-[#072147] underline decoration-[#072147]/40 underline-offset-4 transition hover:text-[#6d28d9]">Đăng nhập ngay</button>`
+          : `Chưa có tài khoản? <button type="button" id="btn-left-switch" class="font-bold text-[#072147] underline decoration-[#072147]/40 underline-offset-4 transition hover:text-[#6d28d9]">Đăng ký ngay</button>`;
+        document.getElementById("btn-left-switch").onclick = () => setMode(isSignup ? "login" : "signup");
+
+        iconMob.classList.toggle("rotate-180", isSignup);
+        iconDesk.classList.toggle("rotate-180", isSignup);
+        btnToggle.setAttribute("aria-label", isSignup ? "Chuyển sang đăng nhập" : "Chuyển sang đăng ký");
+      }
+
+      btnToggle.addEventListener("click", () => setMode(mode === "login" ? "signup" : "login"));
+      document.getElementById("btn-left-switch").addEventListener("click", () => setMode("signup"));
+      document.querySelectorAll("[data-switch]").forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.getAttribute("data-switch")));
+      });
+
+      document.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.getAttribute("data-toggle-pass"));
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          btn.innerHTML = show
+            ? `<i data-lucide="eye" class="h-4 w-4"></i>`
+            : `<i data-lucide="eye-off" class="h-4 w-4"></i>`;
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        if (mode === "login") {
+          formLogin.reset();
+          syncCheckbox(rememberCheck, rememberSvg);
+          try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        } else {
+          formSignup.reset();
+          syncCheckbox(termsCheck, termsSvg);
+        }
+        showToast("Đã làm mới các trường nhập liệu.", "info");
+      });
+
+      formLogin.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = document.getElementById("login-user").value.trim();
+        const pass = document.getElementById("login-password").value.trim();
+        if (!user || !pass) return showToast("Vui lòng nhập đầy đủ tên đăng nhập/email và mật khẩu.", "error");
+        if (pass.length < 6) return showToast("Mật khẩu phải có ít nhất 6 ký tự.", "error");
+        try {
+          if (rememberCheck.checked) localStorage.setItem(STORAGE_KEY, user);
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        showToast(`Đăng nhập thành công! Chào mừng ${user} đến với Hưng Thịnh Apple.`, "success");
+      });
+
+      formSignup.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = document.getElementById("signup-user").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const pass = document.getElementById("signup-password").value.trim();
+        const confirm = document.getElementById("signup-confirm").value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!user || !email || !pass || !confirm) return showToast("Vui lòng điền đầy đủ thông tin đăng ký.", "error");
+        if (!emailRegex.test(email)) return showToast("Địa chỉ email chưa đúng định dạng.", "error");
+        if (pass.length < 6) return showToast("Mật khẩu cần tối thiểu 6 ký tự.", "error");
+        if (pass !== confirm) return showToast("Xác nhận mật khẩu không trùng khớp.", "error");
+        if (!termsCheck.checked) return showToast("Vui lòng đồng ý với Điều khoản sử dụng & Chính sách bảo mật.", "error");
+        showToast(`Đăng ký thành công tài khoản "${user}"! Đang chuyển sang đăng nhập...`, "success");
+        document.getElementById("login-user").value = email;
+        document.getElementById("login-password").value = "";
+        setTimeout(() => setMode("login"), 900);
+      });
+
+      document.querySelectorAll("[data-social]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showToast(`Đang kết nối đăng nhập bằng ${btn.getAttribute("data-social")} cho Hưng Thịnh Apple...`, "info");
+        });
+      });
+
+      const closeModal = () => {
+        forgotModal.classList.add("hidden");
+        forgotModal.classList.remove("flex");
+      };
+      document.getElementById("btn-forgot").addEventListener("click", () => {
+        forgotModal.classList.remove("hidden");
+        forgotModal.classList.add("flex");
+      });
+      document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+      document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
+      document.getElementById("form-forgot").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("forgot-email").value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return showToast("Vui lòng nhập email hợp lệ để nhận liên kết khôi phục.", "error");
+        }
+        closeModal();
+        document.getElementById("forgot-email").value = "";
+        showToast(`Đã gửi hướng dẫn đặt lại mật khẩu tới ${email}.`, "success");
+      });
+
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
